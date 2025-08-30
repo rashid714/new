@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: body}">
+<body>
+  <h3>New Donation</h3>
+  <form method="post" action="/donations" th:object="${donation}" class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Donor</label>
+      <select class="form-select" th:field="*{donor}">
+        <option th:each="d : ${donors}" th:value="${d}" th:text="${d.name}"></option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Category</label>
+      <select class="form-select" th:field="*{category}">
+        <option>FOOD</option><option>CLOTHES</option><option>BOOKS</option><option>CASH</option><option>OTHER</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Quantity</label>
+      <input class="form-control" type="number" th:field="*{quantity}" />
+    </div>
+    <div class="col-md-12">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" th:field="*{description}"></textarea>
+    </div>
+    <div class="col-12"><button class="btn btn-success">Save</button> <a href="/" class="btn btn-link">Cancel</a></div>
+  </form>
+</body>
+</html>

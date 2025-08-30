@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: body}">
+<body>
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="text-muted">Donors</div>
+          <div class="display-6 fw-bold" th:text="${donorCount}">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="text-muted">Recipients</div>
+          <div class="display-6 fw-bold" th:text="${recipientCount}">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 d-flex align-items-end justify-content-end">
+      <a href="/users/new" class="btn btn-outline-primary me-2">New User</a>
+      <a href="/donations/new" class="btn btn-outline-success me-2">New Donation</a>
+      <a href="/requests/new" class="btn btn-outline-warning me-2">New Request</a>
+      <form method="post" action="/match"><button class="btn btn-primary">Auto-Match</button></form>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-header bg-success text-white">Donations</div>
+        <div class="card-body">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>#</th><th>Donor</th><th>Category</th><th>Description</th><th>Qty</th><th>Matched</th></tr></thead>
+            <tbody>
+              <tr th:each="d : ${donations}">
+                <td th:text="${d.id}"></td>
+                <td th:text="${d.donor?.name}"></td>
+                <td th:text="${d.category}"></td>
+                <td th:text="${d.description}"></td>
+                <td th:text="${d.quantity}"></td>
+                <td th:text="${d.matchedQty}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-header bg-warning">Requests</div>
+        <div class="card-body">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>#</th><th>Recipient</th><th>Category</th><th>Description</th><th>Qty</th><th>Fulfilled</th></tr></thead>
+            <tbody>
+              <tr th:each="r : ${requests}">
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.recipient?.name}"></td>
+                <td th:text="${r.category}"></td>
+                <td th:text="${r.description}"></td>
+                <td th:text="${r.quantity}"></td>
+                <td th:text="${r.fulfilledQty}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4 shadow-sm">
+    <div class="card-header">Monthly Matches (Array)</div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2">
+        <div class="badge bg-secondary" th:each="m,iter : ${monthly}" th:text="|M${iter.index+1}: ${m}|">M1:0</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
